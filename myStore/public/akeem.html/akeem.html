@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akeem INC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Welcome to Akeem INC</h1>
+    <p>Your trusted brand for innovation and quality.</p>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>Akeem INC is dedicated to delivering top-notch services and solutions that empower businesses and individuals.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+        
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+        
+        <label for="message">Message:</label><br>
+        <textarea id="message" name="message" rows="5" required></textarea><br><br>
+        
+        <button type="submit">Send</button>
+      </form>
+      <p id="formStatus"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Akeem INC. All rights reserved.</p>
+  </footer>
+
+  <!-- Contact Form Script -->
+  <script>
+  document.getElementById("contactForm").addEventListener("submit", async function(e) {
+    e.preventDefault(); // prevent default form submission
+
+    let form = e.target;
+    let status = document.getElementById("formStatus");
+
+    let data = {
+      name: form.name.value,
+      email: form.email.value,
+      message: form.message.value
+    };
+
+    try {
+      let response = await fetch("https://formspree.io/f/mjkvnqey", { // replace with your endpoint
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        status.innerText = "✅ Message sent successfully!";
+        form.reset();
+      } else {
+        status.innerText = "⚠ Oops, something went wrong. Try again.";
+      }
+    } catch (error) {
+      status.innerText = "❌ Failed to send. Please check your connection.";
+    }
+  });
+  </script>
+</body>
+</html>
